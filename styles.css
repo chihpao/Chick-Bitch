@@ -802,3 +802,10 @@ button:active {
     }
   }
 }
+
+#chicken {pointer-events:auto;cursor:pointer}
+body {position:static;height:auto;overflow-y:auto;background:#fff5df}
+header {background:#2a6656}
+#character-container {border-radius:18px;background:#fffcf3}
+#interaction button,#send-button {background:#2a6656}
+#offline-status {background:#725239}

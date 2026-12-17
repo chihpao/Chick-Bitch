@@ -1,148 +1,19 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#4CAF50">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="小雞掰">
-  <meta name="description" content="一個可愛的互動式虛擬寵物遊戲">
-  <title>小雞掰 PWA - 首頁</title>
-  
-  <script>
-    // 設置路徑前綴
-    var pathPrefix = '';
-    if (window.location.hostname === 'chihpao.github.io') {
-      pathPrefix = '/Chick-Bitch';
-    }
-  </script>
-  
-  <!-- PWA 相關 -->
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" href="icons/icon-192x192.png">
-  <link rel="apple-touch-icon" href="icons/icon-192x192.png">
-  <link rel="apple-touch-startup-image" href="icons/icon-512x512.png">
-  
-  <!-- 樣式 -->
-  <link rel="stylesheet" href="styles.css">
-  
-  <style>
-    /* 首頁特定樣式 */
-    body, html {
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-    }
-    
-    .home-container {
-      position: relative;
-      height: 100vh;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: center;
-      background-image: url('main_character_02.png');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-    
-    .overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.3); /* 半透明黑色覆蓋層 */
-      z-index: 1;
-    }
-    
-    .content {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 20px;
-      color: white;
-      max-width: 90%;
-      margin-top: 40px; /* 增加頂部間距 */
-    }
-    
-    .title {
-      font-size: 2.5rem;
-      font-weight: bold;
-      margin-bottom: 15px; /* 減少標題與按鈕之間的間距 */
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
-      animation: pulse 2s infinite;
-    }
-    
-    .enter-button {
-      padding: 15px 40px;
-      font-size: 1.2rem;
-      background: linear-gradient(135deg, #4CAF50, #3e8e41);
-      color: white;
-      border: none;
-      border-radius: 30px;
-      cursor: pointer;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-      transition: all 0.3s ease;
-      margin-top: 10px; /* 減少按鈕與標題之間的間距 */
-    }
-    
-    .enter-button:active {
-      transform: scale(0.95);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-    }
-    
-    @keyframes pulse {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-      100% { transform: scale(1); }
-    }
-    
-    /* 適應不同螢幕尺寸 */
-    @media (max-height: 600px) {
-      .title {
-        font-size: 2rem;
-        margin-bottom: 20px;
-      }
-      
-      .enter-button {
-        padding: 12px 30px;
-        font-size: 1rem;
-      }
-    }
-    
-    @media (max-width: 360px) {
-      .title {
-        font-size: 1.8rem;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="home-container">
-    <div class="overlay"></div>
-    <div class="content">
-      <h1 class="title">你今天機掰了嗎?</h1>
-      <button class="enter-button" id="enterButton">進入小雞掰世界</button>
-    </div>
-  </div>
-  
-  <script>
-    // 設置按鈕點擊事件
-    document.addEventListener('DOMContentLoaded', function() {
-      document.getElementById('enterButton').addEventListener('click', function() {
-        if (window.location.hostname === 'chihpao.github.io') {
-          window.location.href = '/Chick-Bitch/app.html';
-        } else {
-          window.location.href = 'app.html';
-        }
-      });
-    });
-  </script>
-</body>
-</html>
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>塔塔與小雞掰｜回家吃點心</title>
+<meta name="theme-color" content="#fff5df"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-192x192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff5df;color:#3d302c;font:16px system-ui,sans-serif}main{max-width:680px;padding:22px 16px;margin:auto}header,aside,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:clamp(22px,5vw,32px);margin:5px 0 20px}small{font-weight:bold;letter-spacing:2px;color:#99502f}b{white-space:nowrap}section{border:2px solid;border-radius:25px;overflow:hidden;background:#fffcf3;box-shadow:0 5px #3d302c}aside{padding:12px 16px;font-weight:700}canvas{width:100%;display:block;touch-action:manipulation;cursor:pointer}button,a{font:inherit;font-weight:800;cursor:pointer;border:2px solid #392e27;border-radius:16px;padding:13px;color:inherit;text-decoration:none;background:#ffbd50;box-shadow:0 3px #392e27}button:active,a:active{transform:translateY(2px);box-shadow:none}button:disabled{opacity:.5}#go{flex:1;background:#2a6656;color:white}footer{padding:0 14px 18px}p{margin:15px;line-height:1.6}article{margin-top:24px;display:flex;gap:14px;align-items:center}img{width:86px;height:86px;border-radius:22px;object-fit:cover;border:2px solid}article div{flex:1}progress{width:100%;accent-color:#ce603b}article button{font-size:14px;padding:10px}#note{font-size:14px;color:#795440;margin:12px 0}
+</style>
+<main>
+<header><div><small>日常冒險　/　回家吃點心</small><h1>塔塔與小雞掰</h1></div><b id="bag"></b></header>
+<section>
+<aside><span id="distance">散步 0 m</span><span id="best"></span><button id="pause" hidden>暫停</button></aside>
+<canvas width="960" height="588" aria-label="塔塔沿著夕陽下的屋頂散步，點一下跳過花盆、撿小魚乾"></canvas>
+<p id="line" aria-live="polite">孜仁：塔塔，出門幫小雞掰帶點魚乾吧！</p>
+<footer><button id="go">出門散步</button><a href="app.html">回家照顧</a></footer>
+</section>
+<article><img src="main_character_01.png" alt="小雞掰與貓咪"><div>小雞掰的飽足感<progress max="100"></progress></div><button id="feed">餵魚乾 × 1</button></article>
+<p id="note" role="status"></p>
+</main>
+<script src="save.js"></script><script src="walk.js"></script></html>

@@ -11,14 +11,6 @@
   <meta name="description" content="一個可愛的互動式虛擬寵物遊戲">
   <title>小雞掰 PWA</title>
   
-  <script>
-    // 設置路徑前綴
-    var pathPrefix = '';
-    if (window.location.hostname === 'chihpao.github.io') {
-      pathPrefix = '/Chick-Bitch';
-    }
-  </script>
-  
   <!-- PWA 相關 -->
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="icons/icon-192x192.png">
@@ -47,7 +39,7 @@
 </head>
 <body>
   <header>
-    <h1>小雞掰 PWA</h1>
+    <a href="index.html" style="color:white;font-weight:bold">← 塔塔散步</a><h1>小雞掰</h1>
     <button id="share-button" class="share-button" aria-label="分享">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="18" cy="5" r="3"></circle>
@@ -66,7 +58,7 @@
     
     <div id="status-indicators">
       <div class="status-bar" id="hunger-bar">
-        <div class="status-bar-label">飢餓度</div>
+        <div class="status-bar-label">飽足感</div>
         <div class="status-bar-outer">
           <div class="status-bar-inner" style="width: 80%"></div>
         </div>
@@ -123,25 +115,7 @@
     <div id="status-message"></div>
   </main>
 
-  <script>
-    // 動態設置路徑
-    document.addEventListener('DOMContentLoaded', function() {
-      // 設置 Service Worker 路徑
-      if ('serviceWorker' in navigator) {
-        let swPath = 'service-worker.js';
-        if (window.location.hostname === 'chihpao.github.io') {
-          swPath = '/Chick-Bitch/service-worker.js';
-        }
-        navigator.serviceWorker.register(swPath)
-          .then(registration => {
-            console.log('ServiceWorker 註冊成功:', registration.scope);
-          })
-          .catch(error => {
-            console.log('ServiceWorker 註冊失敗:', error);
-          });
-      }
-    });
-  </script>
+  <script src="save.js"></script>
   <script src="app.js"></script>
   <!-- PWA 安裝提示已移除 -->
   

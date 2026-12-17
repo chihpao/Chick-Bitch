@@ -2,9 +2,9 @@
 
 // 遊戲狀態
 const gameState = {
-  hunger: 80,
-  happiness: 70,
-  energy: 90,
+  hunger: pet.hunger,
+  happiness: pet.happiness,
+  energy: pet.energy,
   currentMood: 'normal', // normal, happy, sad, tired
   lastInteraction: Date.now(),
   characterState: 1, // 1, 2, 3 對應三張圖片
@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupEventListeners();
   
   // 註冊 Service Worker
-  registerServiceWorker();
+
   
   // PWA 安裝提示相關代碼已移除
   
@@ -95,44 +95,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // 註冊 Service Worker
-function registerServiceWorker() {
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      // 檢測環境並設置正確的 Service Worker 路徑
-      let swPath = 'service-worker.js';
-      if (window.location.hostname === 'chihpao.github.io') {
-        swPath = '/Chick-Bitch/service-worker.js';
-      }
-      
-      navigator.serviceWorker.register(swPath)
-        .then(registration => {
-          console.log('ServiceWorker 註冊成功:', registration.scope);
-          
-          // 檢查更新
-          registration.update().then(() => {
-            console.log('ServiceWorker 檢查更新完成');
-          }).catch(error => {
-            console.error('ServiceWorker 檢查更新失敗:', error);
-          });
-          
-          // 監聽更新事件
-          let refreshing = false;
-          navigator.serviceWorker.addEventListener('controllerchange', () => {
-            if (!refreshing) {
-              window.location.reload();
-              refreshing = true;
-            }
-          });
-          
-        })
-        .catch(error => {
-          console.log('ServiceWorker 註冊失敗:', error);
-        });
-    });
-  }
-}
-
-// 分享應用
 function shareApp() {
   if (navigator.share) {
     navigator.share({
@@ -180,7 +142,7 @@ function setupEventListeners() {
 function startGameLoop() {
   // 每 30 秒更新一次遊戲狀態
   setInterval(() => {
-    updateGameState();
+    if(!document.hidden) updateGameState();
   }, 30000);
 }
 
@@ -230,6 +192,9 @@ function updateCharacterImage() {
 
 // 更新狀態條
 function updateStatusBars() {
+  const {hunger,happiness,energy}=gameState;
+  Object.assign(pet,{hunger,happiness,energy});
+  savePet();
   hungerBar.style.width = `${gameState.hunger}%`;
   happinessBar.style.width = `${gameState.happiness}%`;
   energyBar.style.width = `${gameState.energy}%`;
@@ -458,3 +423,9 @@ function petChicken() {
     addChickenMessage(response);
   }, 1000);
 }
+
+window.addEventListener('pageshow',()=>{
+  readPet();
+  Object.assign(gameState,{hunger:pet.hunger,happiness:pet.happiness,energy:pet.energy});
+  updateStatusBars();
+});
