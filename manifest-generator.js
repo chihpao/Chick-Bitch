@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const manifest = {
     "name": "小雞掰 PWA",
     "short_name": "小雞掰",
-    "description": "一個可愛的互動式虛擬寵物遊戲",
+    "description": "一個可愛的互動式玩偶遊戲",
     "start_url": basePath + "index.html?source=pwa",
     "scope": basePath,
     "display": "standalone",

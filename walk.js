@@ -15,14 +15,24 @@ function path(color,...points){
 function cat(x,y,t){
   c.save();c.translate(x,y)
   c.lineWidth=10;c.beginPath();c.moveTo(-14,-17);c.quadraticCurveTo(-44,-12,-36,-37+Math.sin(t)*5);c.stroke()
-  c.strokeStyle=orange;c.lineWidth=6;c.stroke();c.strokeStyle=ink;c.lineWidth=2
+  c.strokeStyle="#65504b";c.lineWidth=6;c.stroke();c.strokeStyle=ink;c.lineWidth=2
   for(let i of [-1,1])oval(i*13+Math.sin(t)*i*5,-5,7,5,cream,true)
-  oval(-4,-18,24,14,orange,true)
-  for(let i=0;i<3;i++)path(null,-16+i*6,-29,-14+i*6,-24)
+  oval(-4,-18,24,14,cream,true)
+  c.save();c.clip()
+  oval(-22,-23,11,14,'#584741')
+  oval(-5,-29,10,11,orange)
+  oval(7,-12,7,6,'#584741')
+  c.restore()
   c.translate(12,-35)
   path(orange,-19,-3,-18,-23,-6,-14,6,-14,18,-23,20,-2)
-  oval(0,0,21,17,orange,true);oval(5,6,13,9,cream)
-  for(let i of [-1,1]){oval(5+i*9,-2,2,3,ink);oval(5+i*11,4,3,2,'#f37d69')}
+  path('#584741',-19,-3,-18,-23,-6,-14)
+  oval(0,0,21,17,cream,true)
+  c.save();c.clip()
+  oval(-13,-9,13,14,'#584741')
+  oval(15,-10,10,12,orange)
+  c.restore()
+  oval(5,6,13,9,cream)
+  for(let i of [-1,1]){oval(5+i*9,-2,3,4,cream);oval(5+i*9,-2,2,3,ink);oval(5+i*11,4,3,2,'#f37d69')}
   path(ink,3,3,7,3,5,5);path(null,1,7,5,5,9,7)
   path('#d74b37',-15,13,-24,19,-16,19,-21,26,-7,16)
   c.restore()
@@ -116,7 +126,7 @@ function frame(now){
   if(!hearts||d>=3000){
     pet.best=Math.max(pet.best,Math.floor(d/15))
     pet.hunger=Math.max(0,pet.hunger-15);savePet()
-    state('end',(hearts?'孜仁：到家啦！':'塔塔累了，先回家。')+' 帶回 '+earned+' 條魚乾，餵小雞掰吧！')
+    state('end',(hearts?'塔塔到家啦！':'塔塔累了，先回家。')+' 帶回 '+earned+' 條魚乾，餵小雞掰吧！')
   }else raf=requestAnimationFrame(frame)
 }
 function pause(){cancelAnimationFrame(raf);if(mode==='run')state('pause','散步暫停，魚乾已收好。')}

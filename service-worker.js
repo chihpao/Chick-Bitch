@@ -1,4 +1,4 @@
-const cacheName='chick-bitch-tata-v2'
+const cacheName='chick-bitch-tata-v3'
 const files=['index.html','app.html','app.js','styles.css','save.js','walk.js','manifest.json',
   'icons/icon-192x192.png','icons/icon-512x512.png','main_character_01.png','main_character_02.png','main_character_03.png']
 self.addEventListener('install',event=>event.waitUntil(

@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function shareApp() {
   if (navigator.share) {
     navigator.share({
-      title: '小雞掰 - 可愛的虛擬寵物',
+      title: '小雞掰 - 可愛的玩偶',
       text: '來看看我可愛的小雞掰寵物吧！',
       url: window.location.href,
     })
